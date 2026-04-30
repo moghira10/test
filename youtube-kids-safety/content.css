@@ -1,0 +1,227 @@
+/* YouTube Kids Safety Extension Styles */
+
+.yks-container {
+  margin-top: 6px;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.yks-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s;
+  max-width: 100%;
+}
+
+.yks-badge:hover {
+  opacity: 0.9;
+}
+
+.yks-badge-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.yks-badge-label {
+  white-space: nowrap;
+}
+
+.yks-badge-score {
+  background: rgba(255,255,255,0.25);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 10px;
+}
+
+.yks-expand-btn {
+  margin-left: 2px;
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+/* Details panel */
+.yks-details {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 1000;
+  position: relative;
+}
+
+.yks-details-inner {
+  padding: 12px;
+}
+
+.yks-age-label {
+  font-size: 10px;
+  color: #aaa;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Factor rows */
+.yks-factor {
+  margin-bottom: 8px;
+}
+
+.yks-factor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+  color: #e0e0e0;
+  font-size: 11px;
+}
+
+.yks-factor-score {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.yks-progress {
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.yks-progress-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.yks-factor-desc {
+  font-size: 9px;
+  color: #888;
+}
+
+/* Concerns list */
+.yks-concerns {
+  margin-top: 10px;
+  padding: 8px;
+  background: rgba(231, 76, 60, 0.15);
+  border-left: 3px solid #e74c3c;
+  border-radius: 3px;
+}
+
+.yks-concerns strong {
+  color: #e74c3c;
+  font-size: 11px;
+}
+
+.yks-concerns ul {
+  margin: 4px 0 0 0;
+  padding-left: 16px;
+  color: #ccc;
+}
+
+.yks-concerns li {
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+/* Justification */
+.yks-justification {
+  margin-top: 10px;
+  padding: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  color: #ccc;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Powered by */
+.yks-powered-by {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 9px;
+  color: #555;
+}
+
+/* Loading badge */
+.yks-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #2a2a2a;
+  border-radius: 4px;
+  color: #888;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.yks-spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #444;
+  border-top-color: #888;
+  border-radius: 50%;
+  animation: yks-spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes yks-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Light theme support */
+html[dark="false"] .yks-details,
+.yks-container[data-theme="light"] .yks-details {
+  background: #f9f9f9;
+  border-color: #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+html[dark="false"] .yks-factor-header,
+.yks-container[data-theme="light"] .yks-factor-header {
+  color: #222;
+}
+
+html[dark="false"] .yks-progress,
+.yks-container[data-theme="light"] .yks-progress {
+  background: #ddd;
+}
+
+html[dark="false"] .yks-factor-desc,
+.yks-container[data-theme="light"] .yks-factor-desc {
+  color: #666;
+}
+
+html[dark="false"] .yks-justification,
+.yks-container[data-theme="light"] .yks-justification {
+  background: rgba(0,0,0,0.04);
+  color: #444;
+}
+
+html[dark="false"] .yks-loading,
+.yks-container[data-theme="light"] .yks-loading {
+  background: #eee;
+  color: #666;
+}
+
+/* Compact mode for sidebar videos */
+ytd-compact-video-renderer .yks-details {
+  max-width: 320px;
+}
+
+ytd-compact-video-renderer .yks-factor-desc {
+  display: none;
+}
