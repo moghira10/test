@@ -5,9 +5,11 @@ import MosqueDetail from './pages/MosqueDetail.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import SuperAdminDashboard from './pages/SuperAdminDashboard.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
 
 function RequireRole({ role, children }) {
-  const { admin } = useAuth();
+  const { admin, ready } = useAuth();
+  if (!ready) return null;
   if (!admin) return <Navigate to="/admin/login" replace />;
   if (admin.role !== role) return <Navigate to="/" replace />;
   return children;
@@ -57,6 +59,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/mosques/:id" element={<MosqueDetail />} />
           <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/reset-password" element={<ResetPassword />} />
           <Route
             path="/admin"
             element={

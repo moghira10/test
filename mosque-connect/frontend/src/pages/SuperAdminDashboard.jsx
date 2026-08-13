@@ -18,6 +18,7 @@ export default function SuperAdminDashboard() {
   const [form, setForm] = useState(emptyForm);
   const [creating, setCreating] = useState(false);
   const [credentials, setCredentials] = useState(null);
+  const [resetNotice, setResetNotice] = useState(null);
   const [error, setError] = useState(null);
 
   const load = useCallback(async () => {
@@ -38,6 +39,7 @@ export default function SuperAdminDashboard() {
     setCreating(true);
     setError(null);
     setCredentials(null);
+    setResetNotice(null);
     try {
       const result = await api.createMosque({
         ...form,
@@ -61,8 +63,14 @@ export default function SuperAdminDashboard() {
   }
 
   async function resetPassword(admin) {
-    const result = await api.resetAdminPassword(admin.id);
-    setCredentials({ email: result.admin.email, password: result.temp_password });
+    setError(null);
+    setCredentials(null);
+    try {
+      const result = await api.resetAdminPassword(admin.id);
+      setResetNotice(result.admin.email);
+    } catch (e) {
+      setError(e.message);
+    }
   }
 
   return (
@@ -146,11 +154,18 @@ export default function SuperAdminDashboard() {
       {credentials && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <p className="font-medium">
-            Admin credentials generated — relay these to the mosque admin (no email/SMS provider
-            is wired up in v1):
+            Admin login created — relay these to the mosque admin. If your Supabase project has
+            "Confirm email" enabled, they'll need to click the confirmation link Supabase just
+            emailed them before this password works.
           </p>
           <p className="mt-2 font-mono">{credentials.email}</p>
           <p className="font-mono">{credentials.password}</p>
+        </div>
+      )}
+
+      {resetNotice && (
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          Password reset email sent to <span className="font-mono">{resetNotice}</span>.
         </div>
       )}
 
